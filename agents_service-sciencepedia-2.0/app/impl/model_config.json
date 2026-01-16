@@ -1,0 +1,94 @@
+{
+    "data_path": "/data",
+    "k": 1,
+    "filter": {
+        "generator": {
+            "field": [
+                "particle on a ring",
+                "dynamics polarizability"
+            ],
+            "difficulty": "intermediate-graduate"
+        },
+        "solver": {
+            "field": "dynamics polarizability",
+            "verify_status": "success"
+        }
+    },
+    "agent": {
+        "topic_model_provider": "vertexai",
+        "topic_model": "gemini-2.5-pro",
+        "planner_model_provider": "vertexai",
+        "planner_model": "gemini-2.5-pro",
+        "generator_model_provider": "vertexai",
+        "generator_model": "gemini-2.5-pro",
+        "solver_model_provider": "gpugeek",
+        "solver_model": "claude-sonnet-4-5-20250929",
+        "assessor_model_provider": "vertexai",
+        "assessor_model": "gemini-2.5-pro"
+    },
+    "solver": {
+        "execute_tool": {
+            "type": "mcp",
+            "timeout": 120
+        },
+        "max_retries": 3,
+        "use_submit_tool": true
+    },
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "top_k": 40,
+    "max_completion_tokens": 64000,
+    "timeout": 600,
+    "max_retries": 2,
+    "subject_list": [
+        "many_body_physics",
+        "materials_chemistry",
+        "mathematical_analysis",
+        "linear_algebra",
+        "complex_analysis",
+        "probability_theory",
+        "special_functions",
+        "differential_equations",
+        "group_theory",
+        "topological_differential_geometry",
+        "field_theory",
+        "quantum_mechanics",
+        "statistical_mechanics",
+        "classical_mechanics",
+        "electrodynamics",
+        "atomic_molecular_physics",
+        "quantum_optics",
+        "gravitation",
+        "particle_physics",
+        "nuclear_physics",
+        "plasma_physics",
+        "cosmology",
+        "condensed_matter_physics",
+        "fluid_mechanics",
+        "nonlinear_dynamics_chaos",
+        "quantum_information_quantum_computation",
+        "solid_state_physics",
+        "special_relativity",
+        "cold_atom_physics",
+        "astrophysics",
+        "electromagnetism",
+        "mechanics",
+        "thermodynamics",
+        "optics",
+        "quantum_chemistry",
+        "physical_chemistry",
+        "world_model",
+        "math_primary",
+        "math_pre-primary",
+        "math_middle",
+        "math_high",
+        "conceptual_schema_preschool",
+        "conceptual_schema_primary",
+        "conceptual_schema_middle",
+        "high_school_physics",
+        "introductory_mathematical_analysis",
+        "introductory_linear_algebra",
+        "introductory_probability_theory",
+        "high_school_math_olympiad"
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "tool_index_structure": {
+        "input_file": "/share/wiki_data/tools_data/0104/tool_index_structure_english.json",
+        "output_file": "/share/wiki_data/tools_data/0104/tool_index_structure_chinese.json",
+        "existing_file": "/share/wiki_data/tools_data/1230/tool_index_structure_chinese.json",
+        "language": "Chinese"
+    },
+    "tags": {
+        "input_file": "/share/wiki_data/tools_data/0104/all_tags_chinese.json",
+        "output_file": "/share/wiki_data/tools_data/0104/all_tags_english.json",
+        "existing_file": "/share/wiki_data/tools_data/1230/all_tags_english.json",
+        "language": "English"
+    },
+    "batch_size": 20,
+    "n_workers": 100,
+    "temp_dir": "/share/wiki_data/tools_data/0104/temp_translation_batches",
+    "cleanup_temp": true,
+    "translate_tool_index_structure": true,
+    "translate_all_tags": true,
+    "generate_index_tags_descriptions": false,
+    "output_file": "/share/wiki_data/tools_data/0104/index_tags_descriptions.json",
+    "index_tags_mappings_file": "/share/wiki_data/tools_data/0104/index_tags_mappings.json"
+}
+

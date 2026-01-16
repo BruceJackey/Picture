@@ -1,0 +1,15 @@
+{
+    "language": "English",
+    "source_folder": "/share/wiki_data/prod_articles/hardcore/English/proofread/to_remove",
+    "new_keywords_file": "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_10_to_remove.json",
+    "existing_keywords_files": [
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_1.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_2.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_3.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_4.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_5.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_6.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_7.json",
+        "/share/wiki_data/keyword_articles/keyword_files/keywords_batch_8.json"
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "n_workers": 100,
+    "language": "English",
+    "keywords_file": "/share/wiki_data/keyword_articles/translations/keyword_translation_1207_v5/keywords_all_English_new.json",
+    "files": [
+        {
+            "source_folder": "/share/wiki_data/prod_articles/feynman/English/proofread/batch_9",
+            "target_folder": "/share/wiki_data/prod_articles/feynman/English/proofread_link/batch_9"
+        },
+        {
+            "source_folder": "/share/wiki_data/prod_articles/hardcore/English/proofread/batch_9",
+            "target_folder": "/share/wiki_data/prod_articles/hardcore/English/proofread_link/batch_9"
+        },
+        {
+            "source_folder": "/share/wiki_data/keyword_articles/feynman/English/proofread/batch_9",
+            "target_folder": "/share/wiki_data/keyword_articles/feynman/English/proofread_link/batch_9"
+        }
+    ],
+    "topic_files": [
+        {
+            "source_folder": "/share/wiki_data/prod_articles/feynman/English/proofread/batch_9",
+            "target_folder": "/share/wiki_data/prod_articles/feynman/English/proofread_link/batch_9"
+        }
+    ],
+    "keyword_files": [
+        {
+            "source_folder": "/share/wiki_data/keyword_articles/feynman/English/proofread/batch_9",
+            "target_folder": "/share/wiki_data/keyword_articles/feynman/English/proofread_link/batch_9"
+        }
+    ],
+    "topic_output_file": "/share/wiki_data/keyword_articles/translations/keyword_translation_1207_v5/keyword_frequency_English_topics.json",
+    "keyword_output_file": "/share/wiki_data/keyword_articles/translations/keyword_translation_1207_v5/keyword_frequency_English_keywords.json"
+}

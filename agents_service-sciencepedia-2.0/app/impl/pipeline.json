@@ -1,0 +1,13 @@
+{
+    "problems_path": "/personal/sp2/problems",
+    "coding_problems_path": "/personal/sp2/coding_problems",
+    "valid_problems_path": "/personal/sp2/valid_problems",
+    "subject": "pymatgen_coding_practice",
+    "tool_name": "pymatgen",
+    "tool_version": "2025.10.7",
+    "doc_url": "https://pymatgen.org/",
+    "execute_mcp_url": "http://yneg1412513.bohrium.tech:50001/sse",
+    "n_topics": 10,
+    "n_problems": 10,
+    "module_name": "pymatgen"
+}

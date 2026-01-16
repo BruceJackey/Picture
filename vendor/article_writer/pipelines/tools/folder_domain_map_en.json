@@ -1,0 +1,358 @@
+{
+  "A1": {
+    "domain": "Astronomy & Space Science",
+    "subdomain": "Observational Data Processing & Source Detection Ecosystem"
+  },
+  "A2": {
+    "domain": "Astronomy & Space Science",
+    "subdomain": "Time-Domain & Transient Detection Ecosystem"
+  },
+  "AERO1": {
+    "domain": "Aerospace Engineering",
+    "subdomain": "Aerospace & Propulsion Computational Engineering Ecosystem"
+  },
+  "AI2": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Representation Learning & Embedding Ecosystem"
+  },
+  "AI3": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Model Training & Fine-tuning Ecosystem"
+  },
+  "AI4": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Evaluation: Benchmarks, Metrics & Reproducibility Ecosystem"
+  },
+  "AI5": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Agents: Tool Use & Workflow Orchestration Ecosystem"
+  },
+  "AI6": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Reproducible Runtime & Acceleration Ecosystem"
+  },
+  "AI7": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "General Machine Learning Methods & Modeling Ecosystem"
+  },
+  "AI8": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "General Multimodal & Perception Learning Ecosystem (CV/3D/Audio)"
+  },
+  "AI9": {
+    "domain": "Scientific AI Methods",
+    "subdomain": "Inference-time Optimization & Model Compression Ecosystem"
+  },
+  "B1": {
+    "domain": "Bioinformatics",
+    "subdomain": "Sequence Analysis & Annotation Ecosystem"
+  },
+  "B2": {
+    "domain": "Bioinformatics",
+    "subdomain": "Variant Calling & Genotyping Ecosystem"
+  },
+  "B3": {
+    "domain": "Bioinformatics",
+    "subdomain": "Single-cell & Spatial Omics Ecosystem"
+  },
+  "B4": {
+    "domain": "Bioinformatics",
+    "subdomain": "Metagenomics & Microbial Ecosystem"
+  },
+  "B5": {
+    "domain": "Bioinformatics",
+    "subdomain": "Phylogenetics & Evolutionary Ecosystem"
+  },
+  "B6": {
+    "domain": "Bioinformatics",
+    "subdomain": "Multi-omics Integration & Knowledge Graph Ecosystem"
+  },
+  "BIOE1": {
+    "domain": "Bioengineering",
+    "subdomain": "Bioengineering & Bioprocess Engineering Tools Ecosystem"
+  },
+  "C1": {
+    "domain": "Chemistry & Computational Chemistry",
+    "subdomain": "Molecular Representation & Retrieval Ecosystem"
+  },
+  "C2": {
+    "domain": "Chemistry & Computational Chemistry",
+    "subdomain": "Quantum Chemical Calculation & Workflow Ecosystem"
+  },
+  "C3": {
+    "domain": "Chemistry & Computational Chemistry",
+    "subdomain": "Reaction Prediction & Retrosynthesis Ecosystem"
+  },
+  "C4": {
+    "domain": "Chemistry & Computational Chemistry",
+    "subdomain": "Spectral Analysis & Characterization Ecosystem"
+  },
+  "CAD1": {
+    "domain": "Engineering Design & Manufacturing",
+    "subdomain": "CAD/CAE/CAM/PLM Foundation Ecosystem"
+  },
+  "CHE1": {
+    "domain": "Chemical Engineering",
+    "subdomain": "Chemical Engineering & Process Systems Engineering Tools Ecosystem"
+  },
+  "CIV1": {
+    "domain": "Civil Engineering",
+    "subdomain": "Computational Civil & Structural Engineering Tools Ecosystem"
+  },
+  "COSMO1": {
+    "domain": "Cosmology",
+    "subdomain": "Numerical Relativity & Cosmological Computational Physics Ecosystem"
+  },
+  "D1": {
+    "domain": "Scientific Data Workflows",
+    "subdomain": "Scientific Data Formats, Parsing & Conversion Ecosystem"
+  },
+  "D2": {
+    "domain": "Scientific Data Workflows",
+    "subdomain": "Scientific Workflow Ecosystem (Nextflow/Snakemake, etc.)"
+  },
+  "D3": {
+    "domain": "Scientific Data Workflows",
+    "subdomain": "Scientific Visualization & Interactive Analysis Ecosystem"
+  },
+  "E1": {
+    "domain": "Earth & Environmental Sciences",
+    "subdomain": "Remote Sensing & Geospatial Ecosystem"
+  },
+  "E2": {
+    "domain": "Earth & Environmental Sciences",
+    "subdomain": "Numerical Climate Modeling & Data Assimilation Ecosystem"
+  },
+  "E3": {
+    "domain": "Earth & Environmental Sciences",
+    "subdomain": "Environmental Pollution/Ecological Modeling & Monitoring Ecosystem"
+  },
+  "ENER1": {
+    "domain": "Energy Systems Engineering",
+    "subdomain": "Energy Systems & Power Systems Engineering Tools Ecosystem"
+  },
+  "FIN1": {
+    "domain": "Financial Engineering",
+    "subdomain": "Quantitative Finance & Computational Finance Tools Ecosystem"
+  },
+  "FUS1": {
+    "domain": "Nuclear Science & Nuclear Fusion",
+    "subdomain": "Nuclear Science & Fusion Computation Ecosystem"
+  },
+  "G1": {
+    "domain": "Scientific Knowledge & Literature",
+    "subdomain": "Retrieval, Parsing & Citation Network Ecosystem"
+  },
+  "G2": {
+    "domain": "Scientific Knowledge & Literature",
+    "subdomain": "Knowledge Graph Entity Normalization & Evidence Chain Ecosystem"
+  },
+  "H1": {
+    "domain": "Medicine & Digital Health",
+    "subdomain": "Medical Imaging Segmentation, Detection & Diagnosis Ecosystem"
+  },
+  "H2": {
+    "domain": "Medicine & Digital Health",
+    "subdomain": "Clinical Text & Multimodal Ecosystem"
+  },
+  "M1": {
+    "domain": "Materials Science",
+    "subdomain": "DFT Ecosystem (Input/Solver/Post-processing)"
+  },
+  "M2": {
+    "domain": "Materials Science",
+    "subdomain": "Molecular Dynamics & Force Field Ecosystem"
+  },
+  "M3": {
+    "domain": "Materials Science",
+    "subdomain": "Property Prediction & Materials Informatics Ecosystem"
+  },
+  "M4": {
+    "domain": "Materials Science",
+    "subdomain": "Crystal/Structure Generation & Inverse Design Ecosystem"
+  },
+  "M5": {
+    "domain": "Materials Science",
+    "subdomain": "Automated Synthesis & Characterization Ecosystem"
+  },
+  "MANU1": {
+    "domain": "Advanced Manufacturing",
+    "subdomain": "Advanced Manufacturing & Industrial Process Tools Ecosystem"
+  },
+  "N1": {
+    "domain": "Neuroscience",
+    "subdomain": "Neuroimaging & Connectomics Ecosystem"
+  },
+  "N2": {
+    "domain": "Neuroscience",
+    "subdomain": "Electrophysiology & Neural Signal Ecosystem"
+  },
+  "NUM1": {
+    "domain": "Computational Science",
+    "subdomain": "Computational Science Methodology & Numerical Computation Ecosystem"
+  },
+  "P1": {
+    "domain": "Physics & Engineering Physics",
+    "subdomain": "Physics Simulation: CFD Solvers & Turbulence Ecosystem"
+  },
+  "P2": {
+    "domain": "Physics & Engineering Physics",
+    "subdomain": "Engineering Simulation: FEA & Multiphysics Solving Ecosystem"
+  },
+  "P3": {
+    "domain": "Physics & Engineering Physics",
+    "subdomain": "Particle, Many-Body & Dynamics Ecosystem"
+  },
+  "P4": {
+    "domain": "Physics & Engineering Physics",
+    "subdomain": "Control, Inverse Problems & Optimization Ecosystem"
+  },
+  "R1": {
+    "domain": "Robotics & Laboratory Automation",
+    "subdomain": "Robotics & Device Integration Ecosystem"
+  },
+  "R2": {
+    "domain": "Robotics & Laboratory Automation",
+    "subdomain": "Closed-loop Research: Active Learning & Bayesian Optimization Ecosystem"
+  },
+  "S1": {
+    "domain": "Computational Systems Biology",
+    "subdomain": "Structure Prediction & Evaluation Ecosystem"
+  },
+  "S2": {
+    "domain": "Computational Systems Biology",
+    "subdomain": "Function, Site & Interaction Prediction Ecosystem"
+  },
+  "S3": {
+    "domain": "Drug Discovery",
+    "subdomain": "Virtual Screening & Docking Ecosystem"
+  },
+  "S4": {
+    "domain": "Drug Discovery",
+    "subdomain": "ADMET/Property Prediction & Molecular Optimization Ecosystem"
+  },
+  "SYSBIO1": {
+    "domain": "Computational Systems Biology",
+    "subdomain": "Computational Systems Biology & Dynamics Ecosystem"
+  },
+  "X1": {
+    "domain": "Interdisciplinary",
+    "subdomain": "Trustworthiness & Uncertainty Quantification Ecosystem"
+  },
+  "deepmodeling": {
+    "domain": "DeepModeling",
+    "subdomain": "DeepModeling"
+  },
+  "AGRI1": {
+    "domain": "Agriculture/Food/Ecology",
+    "subdomain": "Agriculture, Food & Ecological Production System Tools Ecosystem"
+  },
+  "CS1": {
+    "domain": "Data Engineering",
+    "subdomain": "Scientific Data Engineering & Data Lake Ecosystem"
+  },
+  "CS2": {
+    "domain": "Distributed/High Performance Computing",
+    "subdomain": "Distributed & Parallel Computing Ecosystem"
+  },
+  "CS3": {
+    "domain": "Database/Retrieval",
+    "subdomain": "Database & Retrieval Infrastructure Ecosystem"
+  },
+  "CS4": {
+    "domain": "Build/Test/Reproduction",
+    "subdomain": "Software Engineering & Reproducible Build Ecosystem"
+  },
+  "CS5": {
+    "domain": "Observability/FinOps",
+    "subdomain": "Observability, Monitoring & Cost Governance Ecosystem"
+  },
+  "CS6": {
+    "domain": "Security/Privacy",
+    "subdomain": "Security, Privacy & Trusted Execution Ecosystem"
+  },
+  "EDA1": {
+    "domain": "Semiconductors/EDA",
+    "subdomain": "Semiconductor & Electronic Design Automation (EDA) Tools Ecosystem"
+  },
+  "EM1": {
+    "domain": "Computational Electromagnetics/RF",
+    "subdomain": "Computational Electromagnetics & RF/Antenna/Radar Tools Ecosystem"
+  },
+  "GEOENG1": {
+    "domain": "Subsurface/Geotechnical Engineering",
+    "subdomain": "Geotechnical Engineering & Subsurface System Tools Ecosystem"
+  },
+  "INST1": {
+    "domain": "Instrumentation/Data Acquisition",
+    "subdomain": "Scientific Instrument Control & Data Acquisition Tools Ecosystem"
+  },
+  "NET1": {
+    "domain": "Networking/Data Transmission",
+    "subdomain": "Scientific Networking & Data Transmission Infrastructure Ecosystem"
+  },
+  "NEU2": {
+    "domain": "Computational Neuroscience/Brain Simulation",
+    "subdomain": "Computational Neuroscience & Brain Simulation Tools Ecosystem"
+  },
+  "OPTO1": {
+    "domain": "Optics/Photonics/Imaging",
+    "subdomain": "Optics, Photonics & Imaging Engineering Tools Ecosystem"
+  },
+  "OR1": {
+    "domain": "Operations Research/Decision Engineering",
+    "subdomain": "Operations Optimization & Decision System Engineering Tools Ecosystem"
+  },
+  "SECSCI1": {
+    "domain": "Research Security/Compliance",
+    "subdomain": "Research Computing Security & Compliance Tools Ecosystem"
+  },
+  "SYS1": {
+    "domain": "Complex Systems/Networks",
+    "subdomain": "Complex Systems & Network Science Tools Ecosystem"
+  },
+  "WATER1": {
+    "domain": "Hydrology/Hydraulic Engineering",
+    "subdomain": "Water Systems & Water Resources Engineering Tools Ecosystem"
+  },
+  "ARCH1": {
+    "domain": "Archaeology & Historical Geography",
+    "subdomain": "Computational Tool Ecosystem for Archaeology & Historical Geography"
+  },
+  "DHUM1": {
+    "domain": "Digital Humanities",
+    "subdomain": "Digital Humanities & Cultural Heritage Tool Ecosystem"
+  },
+  "ECO2": {
+    "domain": "Economics & Policy Science",
+    "subdomain": "Policy Evaluation & Causal Inference Tool Ecosystem"
+  },
+  "EDU1": {
+    "domain": "Learning Sciences & Educational Data Mining",
+    "subdomain": "Learning Sciences & EDM Tool Ecosystem"
+  },
+  "GOV1": {
+    "domain": "Political Science & International Relations",
+    "subdomain": "Political Science, International Relations & Security Studies Tool Ecosystem"
+  },
+  "LAW1": {
+    "domain": "Computational Law",
+    "subdomain": "Computational Law & Normative Reasoning Tool Ecosystem"
+  },
+  "LING1": {
+    "domain": "Linguistics",
+    "subdomain": "Computational Linguistics & Language Science Tool Ecosystem"
+  },
+  "PSY1": {
+    "domain": "Psychology & Behavioral Sciences",
+    "subdomain": "Computational Psychology & Behavioral Science Tool Ecosystem"
+  },
+  "SOC1": {
+    "domain": "Computational Social Science",
+    "subdomain": "Computational Social Science & Collective Behavior Tool Ecosystem"
+  },
+  "URBAN1": {
+    "domain": "Urban Science, Transportation & GIS",
+    "subdomain": "Urban Science, Transportation & Spatial Computing Tool Ecosystem"
+  }
+}

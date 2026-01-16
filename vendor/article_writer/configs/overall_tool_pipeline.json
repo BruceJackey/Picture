@@ -1,0 +1,11 @@
+{
+    "skip_preprocess": false,
+    "skip_index_tags_translation": false,
+    "skip_description": false,
+    "skip_translation": false,
+    "preprocess_config": "article_writer/configs/process_tools.json",
+    "index_tags_translation_config": "article_writer/configs/tool_index_tags_translation.json",
+    "description_config": "article_writer/configs/tool_description.json",
+    "translation_config": "article_writer/configs/tool_translation.json"
+}
+

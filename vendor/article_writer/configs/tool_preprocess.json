@@ -1,0 +1,18 @@
+{
+    "extract_folder_domain_map": false,
+    "extracted_folder_domain_map_file": "/share/wiki_data/tools_data/0104/extracted_folder_domain_map.json",
+    "folder_domain_map_file": "article_writer/pipelines/tools/folder_domain_map_en.json",
+    "tools_dir": "/share/wiki_data/tools_data/0104/tools",
+    "existing_clustered_tools_dir": [
+        "/share/wiki_data/tools_data/1227/clustered_tools",
+        "/share/wiki_data/tools_data/1230/clustered_tools"
+    ],
+    "clustered_tools_dir": "/share/wiki_data/tools_data/0104/clustered_tools",
+    "update_build_dir": "/share/wiki_data/tools_data/0104/update_tools",
+    "csv_files": ["/share/wiki_data/tools_data/0104/build_result_0104.csv"],
+    "tool_index_structure_file": "/share/wiki_data/tools_data/0104/tool_index_structure_english.json",
+    "existing_tool_index_structure_file": "/share/wiki_data/tools_data/1230/tool_index_structure_english.json",
+    "all_tags_file": "/share/wiki_data/tools_data/0104/all_tags_chinese.json",
+    "existing_all_tags_file": "/share/wiki_data/tools_data/1230/all_tags_chinese.json",
+    "index_tags_mappings_file": "/share/wiki_data/tools_data/0104/index_tags_mappings.json"
+}

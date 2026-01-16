@@ -1,0 +1,20 @@
+[
+  {
+    "subject": "many_body_physics",
+    "field": "particle on a ring",
+    "count": 30,
+    "difficulty": "intermediate-graduate",
+    "instruction_type": "postgraduate",
+    "planner_extra_instruction": "Please cover a diverse topics related to it.",
+    "generator_extra_instruction": "Please ensure the developed problem is unfamiliar to you."
+  },
+  {
+    "subject": "many_body_physics",
+    "field": "dynamics polarizability",
+    "count": 30,
+    "difficulty": "intermediate-graduate",
+    "instruction_type": "postgraduate",
+    "planner_extra_instruction": "Please cover a diverse topics related to it.",
+    "generator_extra_instruction": "Please ensure the developed problem is unfamiliar to you."
+  }
+]

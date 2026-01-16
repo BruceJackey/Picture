@@ -1,0 +1,7 @@
+{
+    "input_dir": "/share/wiki_data/tools_data/0104/tool_descriptions/English",
+    "target_folder": "/share/wiki_data/tools_data/0104/tool_descriptions/Chinese",
+    "language": "Chinese",
+    "n_workers": 100
+}
+

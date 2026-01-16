@@ -1,0 +1,24 @@
+{
+  "id": 2278,
+  "text": "The ammonia molecule ($NH_3$) exhibits a quantum mechanical phenomenon known as nitrogen inversion, where the molecule transitions from its pyramidal ground state to a planar transition state and then to an inverted pyramidal state. This process has a specific energy barrier. Your task is to calculate this energy barrier using the Density Functional Theory (DFT) capabilities of the PySCF library.\n\nYou will perform single-point energy calculations for both the pyramidal ground state geometry and the planar transition state geometry. The energy barrier is the difference between the energy of the transition state and the energy of the ground state.\n\n**Geometries:**\n\nYou must use the following Cartesian coordinates (in Angstroms, Å) for the two states:\n\n**1. Pyramidal Ground State:**\n```\nN   0.000000    0.000000    0.382000\nH   0.000000    0.937000   -0.127333\nH   0.811475   -0.468500   -0.127333\nH  -0.811475   -0.468500   -0.127333\n```\n\n**2. Planar Transition State:**\n```\nN   0.000000    0.000000    0.000000\nH   0.000000    1.008000    0.000000\nH   0.872954   -0.504000    0.000000\nH  -0.872954   -0.504000    0.000000\n```\n\n**Task:**\n\nUsing PySCF, calculate the energy barrier for the...",
+  "keywords": {
+    "Energy barrier": 2.0,
+    "DFT": 1.8,
+    "Nitrogen inversion": 1.5,
+    "b3lyp": 1.2
+  },
+  "processed_keywords": [
+    "Energy barrier",
+    "DFT",
+    "Nitrogen inversion",
+    "b3lyp"
+  ],
+  "raw_llm": {
+    "keywords": {
+      "Energy barrier": 2.0,
+      "DFT": 1.8,
+      "Nitrogen inversion": 1.5,
+      "b3lyp": 1.2
+    }
+  }
+}

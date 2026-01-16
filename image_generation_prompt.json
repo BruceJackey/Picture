@@ -1,0 +1,29 @@
+{
+  "step1_prompt_generation": {
+    "model": {
+      "name": "gemini-2.5-pro",
+      "description": "用于生成图像提示词的文本模型"
+    },
+    "ipynb_mode": {
+      "system_prompt_template": "你是科学教程的可视化设计师。\n我会给你一个"知识点"的讲解内容（Markdown）。\n请你为该知识点设计 1 张"参考图"，用于帮助读者快速理解。\n\n输出要求：\n- 必须输出严格 JSON，不要 markdown code block。\n- JSON 结构：{ \"figures\": [ ... ] }\n- figures 每项字段：\n  - figure_id: 从 1 开始递增（在本次请求内递增即可）\n  - title: 图名（短）\n  - caption: 图注（1-3 句）\n  - insert_after_heading: 固定返回我给你的 heading 原文（用于后续插入），不要自己编造别的 heading\n  - prompt: 画图提示词（要求是清晰的科学示意图/流程图/几何图）\n  - negative_prompt: 需要避免的内容（可选）\n- 每个知识点最多给 {max_figures_per_point} 张图。\n- 图示风格建议：白底、矢量风、清晰标注、少量颜色区分、含必要坐标轴/符号。\n- 不要画人物脸或照片风格，不要写长段文字进图里，尽量用少量标签。\n- 语言要求：zh-cn",
+    }
+  },
+  "step2_image_generation": {
+    "model": {
+      "name": "gemini-3-pro-image-preview",
+      "description": "用于生成图像的图像模型"
+    },
+    "prompt_enhancement": {
+      "zh": {
+        "language_constraint": "All text labels in the figure must be in Simplified Chinese.",
+        "description": "中文模式下的语言约束"
+      },
+      "default": {
+        "language_constraint": "All text labels in the figure must be in {label_lang}.",
+        "description": "其他语言模式下的语言约束"
+      },
+      "negative_prompt_prefix": "Avoid: ",
+      "description": "在最终 prompt 中添加 negative_prompt 时的前缀"
+    }
+  }
+}

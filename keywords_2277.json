@@ -1,0 +1,24 @@
+{
+  "id": 2277,
+  "text": "In computational chemistry, finding the equilibrium geometry of a molecule is a fundamental task. An equilibrium structure corresponds to a minimum on the Potential Energy Surface (PES), where the net forces on all atomic nuclei are zero. The force $\\vec{F}_i$ on a nucleus $i$ is given by the negative of the nuclear energy gradient with respect to the nuclear coordinates $\\vec{R}_i$: $\\vec{F}_i = -\\nabla_i E$. Therefore, at an equilibrium geometry, the nuclear gradient is a zero vector.\n\nWhen a molecule is not at its equilibrium geometry, the calculated nuclear gradients indicate the direction and magnitude of the forces acting on the atoms. These forces point towards a lower energy structure, guiding a geometry optimization process towards the nearest energy minimum.\n\nYour task is to write a Python program using the PySCF library to compute the nuclear gradients for an ammonia ($NH_3$) molecule at several non-equilibrium geometries. You will use the Restricted Hartree-Fock (RHF) method with the 'sto-3g' basis set. From the calculated gradients, you will determine a single collective measure of the forces acting on the molecule.\n\n### Problem Statement\n\nWrite a program that takes...",
+  "keywords": {
+    "nuclear gradient": 2.0,
+    "RHF": 1.9,
+    "geometry optimization": 1.8,
+    "Potential Energy Surface": 1.2
+  },
+  "processed_keywords": [
+    "nuclear gradient",
+    "RHF",
+    "geometry optimization",
+    "Potential Energy Surface"
+  ],
+  "raw_llm": {
+    "keywords": {
+      "nuclear gradient": 2.0,
+      "RHF": 1.9,
+      "geometry optimization": 1.8,
+      "Potential Energy Surface": 1.2
+    }
+  }
+}

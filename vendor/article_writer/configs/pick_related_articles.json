@@ -1,0 +1,7 @@
+{
+    "language": "en-US",
+    "input_folder": "/share/wiki_data/graph_data/batch1_10/entry",
+    "output_folder": "/share/wiki_data/graph_data/batch1_10/entry_related_articles",
+    "batch_size": 10,
+    "n_workers": 100
+}
