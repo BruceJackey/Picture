@@ -26,7 +26,7 @@ import json
 import os
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from dotenv import load_dotenv
 
@@ -211,67 +211,133 @@ def _append_reference_links_module(cells: List[Dict[str, Any]], bundle: Dict[str
     if not isinstance(by_id, dict):
         return cells
 
+    # 需求：
+    # - 参考链接数量尽量 >= 问题数量
+    # - 不排除多个问题命中同一篇文章；若已被选中过，尽量顺延到下一篇
+    # - 过滤无效 article_id（如 0 / 空）
     refs: List[Dict[str, Any]] = []
-    for pid_str, entry in by_id.items():
-        if not isinstance(entry, dict):
-            continue
+    used_article_ids: set[int] = set()
+
+    # 保持稳定顺序（按 pid 排序）
+    pid_items = sorted([(str(k), v) for k, v in by_id.items()], key=lambda x: int(x[0]) if str(x[0]).isdigit() else x[0])
+
+    def _iter_candidates(entry: Dict[str, Any]) -> List[Dict[str, Any]]:
         rr = entry.get("llm_rerank")
         if not isinstance(rr, dict):
-            continue
+            return []
         mix_block = rr.get("mixcall")
         kept = mix_block.get("kept") if isinstance(mix_block, dict) else None
-        if not isinstance(kept, list) or not kept:
-            continue
-
-        # 找到 llm_relevance_score 最高的项
-        best = None
-        best_score = -1
-        for it in kept:
-            if not isinstance(it, dict):
-                continue
+        if not isinstance(kept, list):
+            return []
+        # 高分优先
+        def _score(it: Dict[str, Any]) -> int:
             try:
-                score = int(it.get("llm_relevance_score", 0))
+                return int(it.get("llm_relevance_score") or 0)
             except Exception:
-                continue
-            if score > best_score:
-                best_score = score
-                best = it
+                return 0
+        kept_sorted = [it for it in kept if isinstance(it, dict)]
+        kept_sorted.sort(key=_score, reverse=True)
+        return kept_sorted
 
-        if best is None:
-            continue
-
-        meta = best.get("meta", {}) if isinstance(best.get("meta"), dict) else {}
+    def _parse_article_id(it: Dict[str, Any]) -> Optional[int]:
+        meta = it.get("meta", {}) if isinstance(it.get("meta"), dict) else {}
         article_id = meta.get("article_id")
-        article_name = meta.get("article_name", "")
-
         if article_id is None:
-            continue
-
+            return None
         try:
             aid = int(article_id)
         except Exception:
+            return None
+        if aid <= 0:
+            return None
+        return aid
+
+    # 第一轮：尽量为每个问题挑唯一 article_id
+    pending: List[Tuple[str, List[Dict[str, Any]]]] = []
+    for pid_str, entry in pid_items:
+        if not isinstance(entry, dict):
+            continue
+        cands = _iter_candidates(entry)
+        pending.append((pid_str, cands))
+
+        picked: Optional[Dict[str, Any]] = None
+        picked_score = -1
+        picked_aid: Optional[int] = None
+        for it in cands:
+            aid = _parse_article_id(it)
+            if aid is None:
+                continue
+            if aid in used_article_ids:
+                continue
+            picked = it
+            picked_aid = aid
+            try:
+                picked_score = int(it.get("llm_relevance_score") or 0)
+            except Exception:
+                picked_score = 0
+            break
+
+        if picked is None or picked_aid is None:
             continue
 
+        used_article_ids.add(picked_aid)
+        meta = picked.get("meta", {}) if isinstance(picked.get("meta"), dict) else {}
+        article_name = str(meta.get("article_name", "")).strip()
         refs.append(
             {
                 "problem_id": pid_str,
-                "article_id": aid,
-                "article_name": str(article_name).strip() or f"Article {aid}",
-                "llm_relevance_score": best_score,
+                "article_id": picked_aid,
+                "article_name": article_name or f"Article {picked_aid}",
+                "llm_relevance_score": picked_score,
+            }
+        )
+
+    # 第二轮（补齐数量）：若某些问题没有选到唯一链接，则允许重复 article_id 兜底补齐
+    picked_problem_ids = {r.get("problem_id") for r in refs}
+    for pid_str, cands in pending:
+        if pid_str in picked_problem_ids:
+            continue
+        picked: Optional[Dict[str, Any]] = None
+        picked_score = -1
+        picked_aid: Optional[int] = None
+        for it in cands:
+            aid = _parse_article_id(it)
+            if aid is None:
+                continue
+            picked = it
+            picked_aid = aid
+            try:
+                picked_score = int(it.get("llm_relevance_score") or 0)
+            except Exception:
+                picked_score = 0
+            break
+        if picked is None or picked_aid is None:
+            continue
+        meta = picked.get("meta", {}) if isinstance(picked.get("meta"), dict) else {}
+        article_name = str(meta.get("article_name", "")).strip()
+        refs.append(
+            {
+                "problem_id": pid_str,
+                "article_id": picked_aid,
+                "article_name": article_name or f"Article {picked_aid}",
+                "llm_relevance_score": picked_score,
             }
         )
 
     if not refs:
         return cells
 
-    # 生成 markdown cell
+    # 生成 markdown cell（每个 problem 至少 1 条）
     lines: List[str] = ["## 参考链接\n"]
+    # 稳定排序：按 pid
+    refs.sort(key=lambda x: int(x.get("problem_id") or 0))
     for r in refs:
-        pid = r.get("problem_id", "")
+        pid = str(r.get("problem_id", "")).strip()
         aid = r.get("article_id", "")
-        name = r.get("article_name", "")
+        name = str(r.get("article_name", "")).strip()
         url = f"https://www.bohrium.com/sciencepedia/article/{aid}"
-        lines.append(f"- [参考材料：{name}]({url})")
+        prefix = f"Problem {pid}" if pid else "Problem"
+        lines.append(f"- [{prefix}：{name}]({url})")
 
     cells = list(cells or [])
     cells.append({"cell_type": "markdown", "source": "\n".join(lines)})

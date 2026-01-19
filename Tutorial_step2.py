@@ -530,6 +530,7 @@ def generate_tutorial_part1_cells_with_llm(
         '- cells 元素结构：{"cell_type":"markdown"|"code","source":"..."}\n'
         "- 教程文本必须为简体中文；code cell 的注释/docstring 也必须为简体中文。\n"
         "- Notebook 第一格必须是 markdown，且以一级标题开头：# {工具名} 教程\n"
+        "- **紧接标题下方必须写 3-4 句话的工具集概括**（必须基于 tool_summary 的 profile/overview/key_points 等信息，不要编造；不要写列表）。\n"
         "- 该部分必须且只能包含以下两个二级标题（标题文本必须完全一致）：\n"
         "  - ## 导入工具集\n"
         "  - ## 工具介绍\n"
@@ -557,6 +558,66 @@ def generate_tutorial_part1_cells_with_llm(
         temperature=temperature,
     )
     return extract_json_object(resp.choices[0].message.content or "")
+
+
+def ensure_title_cell_has_tool_overview(
+    *,
+    cells: List[Dict[str, Any]],
+    tool_name: str,
+    tool_summary: Dict[str, Any],
+    model: str,
+    api_base: str,
+    api_key: str,
+    temperature: float,
+) -> List[Dict[str, Any]]:
+    """
+    兜底修复：若 Part1 生成的第一格只有标题，没有紧随其后的 3-4 句工具概括，则补齐。
+    """
+    from openai import OpenAI  # type: ignore
+
+    if not isinstance(cells, list) or not cells:
+        return cells
+    first = cells[0] if isinstance(cells[0], dict) else None
+    if not isinstance(first, dict) or first.get("cell_type") != "markdown":
+        return cells
+    src = first.get("source", "")
+    if isinstance(src, list):
+        src = "".join(str(x) for x in src)
+    if not isinstance(src, str):
+        return cells
+
+    s = src.strip()
+    # 如果第一格除了标题之外已有内容，则认为满足
+    lines = [x.rstrip() for x in s.splitlines() if x.strip()]
+    if len(lines) >= 2:
+        return cells
+    if not lines or not lines[0].lstrip().startswith("#"):
+        return cells
+
+    client = OpenAI(api_key=api_key, base_url=api_base)
+    system = (
+        "你是科研工具简介撰写助手。"
+        "请基于给定的 tool_summary，写一段 3-4 句话的中文概括，放在教程标题下方。"
+        "要求：简洁、准确、不要列表、不要编造，不要引用外部链接。"
+        "只输出纯文本段落，不要 JSON，不要 markdown code block。"
+    )
+    user = {
+        "tool_name": tool_name,
+        "tool_summary": tool_summary,
+        "sentences": "3-4",
+    }
+    resp = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": json.dumps(user, ensure_ascii=False)}],
+        temperature=float(temperature),
+    )
+    para = (resp.choices[0].message.content or "").strip()
+    if not para:
+        return cells
+
+    first["source"] = lines[0] + "\n\n" + para.strip() + "\n"
+    cells[0] = first
+    return cells
 
 
 def generate_tutorial_part2_cells_with_llm(
