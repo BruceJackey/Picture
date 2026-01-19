@@ -1,8 +1,0 @@
-{
-    "language": "English",
-    "article_folder": "/share/wiki_data/keyword_articles/keyword_info/batch10/English",
-    "n_workers": 200,
-    "keywords_file": "/share/wiki_data/keyword_articles/keyword_info/batch10/keyword_info_batch_10_en-US.json",
-    "output_file": "/share/wiki_data/keyword_articles/keyword_info/batch10/keyword_info_output_batch_10_English.json",
-    "batch_size": 20
-}

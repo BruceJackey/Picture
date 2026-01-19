@@ -1,8 +1,0 @@
-{
-    "input_dir": "/share/wiki_data/tools_data/0104/clustered_tools",
-    "output_dir": "/share/wiki_data/tools_data/0104/tool_descriptions/English",
-    "n_workers": 100,
-    "keywords_file": "/share/wiki_data/keyword_articles/translations/keyword_translation_1207_v5/keywords_all_English_new.json",
-    "language": "English"
-}
-
